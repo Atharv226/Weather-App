@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Premium Weather Experience</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="citySearch" class="search-box" placeholder="Search city (e.g. London, Tokyo)..." autocomplete="off">
+            <div id="loading" class="loading-spinner"></div>
+            <div id="suggestions" class="search-suggestions"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Current Weather Card -->
+            <div class="current-weather glass" id="weatherCard">
+                <div id="currentDate" class="date">-- --- ----</div>
+                <h1 id="locationName" class="city-name">Select a City</h1>
+                <div id="weatherIconContainer">
+                    <i data-lucide="sun" class="weather-icon-large" id="mainIcon"></i>
+                </div>
+                <div class="temp-main"><span id="currentTemp">--</span>°</div>
+                <div id="weatherDesc" class="weather-desc">Enter a city to see weather</div>
+            </div>
+
+            <!-- Details Side Panel -->
+            <div class="details-panel glass">
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i data-lucide="thermometer"></i>
+                        Feels Like
+                    </div>
+                    <div class="detail-value"><span id="feelsLike">--</span>°C</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i data-lucide="droplets"></i>
+                        Humidity
+                    </div>
+                    <div class="detail-value"><span id="humidity">--</span>%</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i data-lucide="wind"></i>
+                        Wind Speed
+                    </div>
+                    <div class="detail-value"><span id="windSpeed">--</span> km/h</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i data-lucide="eye"></i>
+                        Visibility
+                    </div>
+                    <div class="detail-value"><span id="visibility">--</span> km</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">
+                        <i data-lucide="gauge"></i>
+                        Pressure
+                    </div>
+                    <div class="detail-value"><span id="pressure">--</span> hPa</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Forecast -->
+        <div class="forecast-section">
+            <h3 style="margin-bottom: 15px; margin-left: 10px;">Weekly Forecast</h3>
+            <div class="forecast-grid" id="forecastGrid">
+                <!-- Forecast cards will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
